@@ -15,6 +15,40 @@ Cada historia va a ser un issue de GitHub (paso 1.6). Los criterios de aceptaci�
 | H7 | Como dueño quiero bloquear un horario para hacer mantenimiento sin que nadie lo reserve. | R4, R10 |
 | H8 | Como admin quiero dar de alta complejos y dueños para sumar nuevos complejos a la plataforma. | — |
 
+## Criterios de aceptación
+
+### Datos de ejemplo
+
+Todos los criterios usan este complejo:
+
+- Abre de 08:00 a 24:00. Horario pico: desde las 18:00.
+- **Cancha 1** (fútbol 5): turnos de 60 minutos. Valle $20.000, pico $30.000.
+- **Cancha 3** (pádel): turnos de 90 minutos.
+- Hoy es el lunes 2 de noviembre de 2026, a las 10:00.
+
+### H2 · Reservar un turno
+
+**Se puede reservar**
+
+- Si reservo la Cancha 1 el miércoles 4 a las 15:00, y está libre, la reserva queda *pendiente de seña* de 15:00 a 16:00, con precio $20.000 y seña $6.000.
+- Si reservo el miércoles 4 a las 20:00, el precio es $30.000 (pico) y la seña $9.000.
+- Si reservo el sábado 7 a las 10:00, el precio es $30.000, porque el fin de semana es pico todo el día.
+- Si había una reserva a las 15:00 pero estaba cancelada, puedo reservar ese turno.
+- Si tengo 1 reserva activa y 1 cancelada, puedo hacer otra.
+- La Cancha 3 a las 19:30, aunque haya una reserva de 18:00 a 19:30, porque una termina justo cuando empieza la otra.
+
+**No se puede reservar**
+
+- A las 07:00, porque el complejo todavía no abrió.
+- La Cancha 3 a las 23:00, porque terminaría a las 00:30, después del cierre.
+- A las 15:15, porque los turnos empiezan en punto o y media.
+- Hoy a las 09:00, porque ya pasó.
+- El martes 17, porque es más de 14 días hacia adelante. El lunes 16 a las 09:00 sí se puede.
+- A las 15:00 si ya hay otra reserva pendiente de seña o confirmada en ese horario.
+- La Cancha 3 a las 19:00 si ya hay una reserva de 18:00 a 19:30, porque se pisan.
+- Entre las 15:00 y las 17:00 si el dueño bloqueó ese horario por mantenimiento.
+- Si ya tengo 2 reservas activas a futuro.
+
 ## Para más adelante
 
 Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas al `ROADMAP.md`.
