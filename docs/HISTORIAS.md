@@ -10,7 +10,7 @@ Cada historia va a ser un issue de GitHub (paso 1.6). Los criterios de aceptaci�
 | H2 | Como jugador quiero reservar un turno libre para asegurarme la cancha. | R1, R2, R3, R4, R5, R6, R9 |
 | H3 | Como jugador quiero ver mis reservas para saber cuándo juego y en qué estado está cada una. | — |
 | H4 | Como jugador quiero cancelar mi reserva para liberar el turno si no puedo ir y saber si recupero la seña. | R8, R11 |
-| H5 | Como dueño quiero confirmar la seña de una reserva para que el turno quede asegurado. | R7, R10 |
+| H5 | Como dueño quiero confirmar la seña de una reserva para que el turno quede asegurado. | R7, R9, R10 |
 | H6 | Como dueño quiero ver la agenda del día con los datos de quien reservó para saber a quién espero y poder contactarlo. | R10 |
 | H7 | Como dueño quiero bloquear un horario para hacer mantenimiento sin que nadie lo reserve. | R4, R10 |
 | H8 | Como admin quiero dar de alta complejos y dueños para sumar nuevos complejos a la plataforma. | — |
@@ -69,6 +69,29 @@ Para estos criterios tengo una reserva **confirmada** de la Cancha 1 el sábado 
 - Una reserva que ya estaba cancelada: se me avisa y no cambia nada.
 - Un turno que ya empezó, por ejemplo el sábado 7 a las 20:30.
 
+### H5 · Confirmar la seña
+
+Para estos criterios, un jugador reservó la Cancha 1 para el sábado 7 a las 20:00. La reserva se creó el lunes 2 a las 10:00 y está *pendiente de seña* ($9.000). Vence a las 10:30: hasta las 10:29 se puede confirmar, y desde las 10:30 ya no.
+
+**Se puede confirmar**
+
+- Si el dueño del complejo confirma la seña a las 10:20, la reserva queda *confirmada*.
+- Si la confirma a las 10:29, también queda confirmada.
+- Una reserva confirmada ya no vence: a las 10:45 sigue confirmada.
+
+**No se puede confirmar**
+
+- A las 10:30, porque la reserva ya venció.
+- A las 10:31, aunque el sistema todavía no haya liberado el turno: lo que cuenta es la hora en que se intenta confirmar.
+- Si quien confirma no es el dueño de este complejo (un jugador o el dueño de otro complejo).
+- Una reserva cancelada.
+- Una reserva ya confirmada: se avisa y no cambia nada.
+
+**Si nadie confirma**
+
+- Desde las 10:30, otro jugador puede reservar la Cancha 1 el sábado 7 a las 20:00.
+- La reserva vencida deja de contar para el máximo de 2 reservas activas.
+
 ## Para más adelante
 
 Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas al `ROADMAP.md`.
@@ -77,4 +100,5 @@ Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas 
 - **Reportes.** Como dueño quiero ver la ocupación semanal y mensual de mis canchas para saber cómo va el negocio. Los ingresos comparados pueden ser otra historia.
 - **Recordatorios.** Como jugador quiero recibir un recordatorio antes de mi turno para no olvidarme. La Etapa 13 lo plantea por email, el día anterior; acá se pidió 3 horas antes.
 - **Turnos fijos.** Como jugador quiero reservar el mismo día y horario todas las semanas para asegurarle la cancha a mi grupo. Choca con R3 (14 días de anticipación) y R9 (2 reservas activas).
+- **Más tiempo para confirmar la seña.** Como dueño quiero más de 30 minutos para confirmar la seña, para no perder reservas ya pagadas si me demoro. Puede ser un margen fijo mayor (por ejemplo, 45 minutos) o configurable por complejo con 30 por defecto, como el porcentaje de seña de R6. Costo: el turno queda bloqueado más tiempo para los demás jugadores. Si entra, primero se cambia R7.
 - **Cambiar la fecha.** Como jugador quiero mover mi reserva a otro turno para no tener que cancelarla. Falta definir qué pasa con la seña.
