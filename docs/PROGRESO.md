@@ -3,7 +3,7 @@
 Claude Code actualiza este archivo al final de cada paso. Vos también podés editarlo.
 
 **Etapa actual:** 1 · Descubrimiento
-**Próximo paso:** 1.2 Criterios de aceptación (en curso: H2 y H4 hechas; faltan H1, H3, H5–H8)
+**Próximo paso:** 1.2 Criterios de aceptación (en curso: H2, H4 y H5 hechas; faltan H1, H3, H6–H8)
 
 **GitHub Project:** https://github.com/users/raldagus/projects/1
 
@@ -37,6 +37,7 @@ Claude Code actualiza este archivo al final de cada paso. Vos también podés ed
 - [x] 1.1 Historias de usuario: 8 en `docs/HISTORIAS.md` (H1–H8, cada una con sus reglas) y 5 para más adelante; paso 3b (alta de complejos y dueños, H8) agregado a la Etapa 8 · REPASO §14 §25 · commit 63ba96c
 - [ ] 1.2 Criterios de aceptación (en curso): datos de ejemplo fijos (complejo 08–24 h, pico desde 18:00, "hoy" = lunes 2/11/2026 10:00) y H2 con 6 criterios positivos y 9 negativos, incluidos superposición exacta, parcial y turnos pegados · REPASO §14 §6 §8 · commit 31834b9
   - H4 (tu turno, revisado): 7 criterios positivos y 3 negativos, con el borde de 24 h exactas. R8 ampliada ("antes de que empiece el turno") y regla nueva **R11** (solo quien reservó cancela), sumada a la Etapa 8 junto con R10 · commit 9b62805
+  - H5: 3 criterios positivos, 5 negativos y 2 de "si nadie confirma" (el turno se libera y la reserva deja de contar para R9). El vencimiento se evalúa con el "ahora" al confirmar, no con lo que dejó el proceso automático · REPASO §8 §10 · commit 20b189f
 
 ## Preguntas para repasar
 
@@ -75,4 +76,6 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 - Warning LF→CRLF al commitear: evaluar un `.gitattributes` más adelante.
 - Lenguaje del dominio: se usa **jugador** (no "cliente") en historias y features. Ojo: el REPASO usa `ClienteId` en el código; decidir el nombre al llegar a la Etapa 2.
 - **Decisión R3 (2026-11-07):** se puede reservar hasta 14 días exactos hacia adelante (con "hoy" lunes 2/11 10:00, el lunes 16 a las 09:00 entra y el martes 17 no). Ese borde va a ser un test en la Etapa 2.
+- **Decisión R7 (2026-11-10):** se mantienen 30 minutos. La reserva vence en `ahora >= creada + 30 min`: intervalo `[creada, creada + 30 min)`, coherente con `[inicio, fin)` de R4. Creada a las 10:00, se confirma hasta las 10:29 y a las 10:30 ya venció. La idea de un margen mayor o configurable por complejo quedó en "Para más adelante" de `HISTORIAS.md`.
+- **Pendiente para la Etapa 2:** en qué estado queda una reserva vencida. El enum del REPASO §2 no tiene `Vencida`; decidir si es un estado propio o se usa `Cancelada`.
 - Turnos fijos semanales: candidata para la Etapa 13 (ya figura en Extras); choca con R3 y R9, así que si entra necesita una regla nueva en el ROADMAP.
