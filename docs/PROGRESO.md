@@ -3,7 +3,7 @@
 Claude Code actualiza este archivo al final de cada paso. Vos también podés editarlo.
 
 **Etapa actual:** 1 · Descubrimiento
-**Próximo paso:** 1.2 Criterios de aceptación
+**Próximo paso:** 1.2 Criterios de aceptación (en curso: H2 y H4 hechas; faltan H1, H3, H5–H8)
 
 **GitHub Project:** https://github.com/users/raldagus/projects/1
 
@@ -35,6 +35,8 @@ Claude Code actualiza este archivo al final de cada paso. Vos también podés ed
 - [x] 0.5 GitHub Project `Fulbito` público y vinculado al repo, con `Status` e `Iteration` (sprints de 2 semanas desde 2026-11-02); reemplaza a Azure DevOps, el grant de Pipelines y la cuenta de Azure · REPASO §25
 - [x] 0.6 (antes 0.8) Flujo rama → PR → merge practicado con los PRs #1 y #2 (docs) y el PR #3 (`etapa-0-preparacion`: 0.3–0.4, 6 commits) con *Create a merge commit* · REPASO §1 · merge d308f96
 - [x] 1.1 Historias de usuario: 8 en `docs/HISTORIAS.md` (H1–H8, cada una con sus reglas) y 5 para más adelante; paso 3b (alta de complejos y dueños, H8) agregado a la Etapa 8 · REPASO §14 §25 · commit 63ba96c
+- [ ] 1.2 Criterios de aceptación (en curso): datos de ejemplo fijos (complejo 08–24 h, pico desde 18:00, "hoy" = lunes 2/11/2026 10:00) y H2 con 6 criterios positivos y 9 negativos, incluidos superposición exacta, parcial y turnos pegados · REPASO §14 §6 §8 · commit 31834b9
+  - H4 (tu turno, revisado): 7 criterios positivos y 3 negativos, con el borde de 24 h exactas. R8 ampliada ("antes de que empiece el turno") y regla nueva **R11** (solo quien reservó cancela), sumada a la Etapa 8 junto con R10 · commit 9b62805
 
 ## Preguntas para repasar
 
@@ -52,6 +54,8 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 - (§1) Rebase and merge: acertó que cambian los hashes (cambian el padre y el committer), pero faltó el problema: quien ya tenía la rama queda con commits "duplicados" y conflictos al integrar. Regla: no reescribir historia de ramas compartidas.
 - (§25) **Repaso 2026-11-04 (mejoró):** acertó Iteration en la planificación, arrastre al sprint siguiente y que `Closes` no reemplaza la revisión. Siguió diciendo "el merge con Closes lo lleva a Done": falta separar los dos mecanismos (`Closes` cierra el issue y el workflow *Item closed* mueve la tarjeta) y nombrar el pase manual a `In Progress`.
 - (§19 §25) Historias de usuario (1.1): se enfocó en funcionalidades periféricas (reportes, recordatorios, turnos fijos) y **olvidó la historia central, "reservar un turno"**, más confirmar seña y bloquear. Mezcló roles (admin viendo datos de reservas → es el dueño) y un beneficio falso ("para no perder mi seña", cuando R8 dice que con menos de 24 h se pierde). Para chequear: cruzar las historias con las reglas y ver que ninguna quede sin cubrir.
+- (§14) Criterios de H2: cubrió R1 (incluido el turno que termina después del cierre), R3 (14 días) y R9. **Le faltó R4, la regla central** (turno ocupado, bloqueo, cancelada que libera), más el pasado (R3), la grilla (R2), el precio (R5) y el estado *pendiente de seña* (R6). Usó datos vagos ("esa misma semana") y "horario laboral" en vez de "horario de apertura". Método: recorrer las reglas una por una, con un criterio positivo y uno negativo por regla y datos fijos.
+- (§14) Criterios de H4 (tu turno): puso "menos de 24 h" en "No se puede cancelar" aunque igual se cancela (mezcló **¿puedo cancelar?** con **¿recupero la seña?**). Dijo que una reserva pendiente de seña no se puede cancelar, lo que contradice R6 (ya es una reserva: ocupa el turno y cuenta para R9). Usó un borde impreciso ("menos de 23:59 h") e incluyó un proceso fuera del sistema ("la cancha se comunica"). Bien: el permiso de quien reservó y el turno que se libera.
 - (§25) Pedido en mitad del sprint: bien (preguntar el porqué, al backlog, no tocar el sprint). Faltó: la regla nueva se escribe primero en la tabla del ROADMAP y se explica su impacto en R3/R9.
 - (§25) Recorrido de un issue hasta Done: buen orden general y buena mención de TDD y de la revisión del diff. Faltó decir qué mueve la tarjeta (`In Progress` a mano; a `Done` la lleva el workflow *Item closed* del Project, porque `Closes #7` solo cierra el issue) y el sprint (`Iteration`). Ojo: contó como actual el CI obligatorio, que todavía no existe (workflow en la Etapa 5, required checks en la 12).
 
@@ -70,4 +74,5 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 - **`coverlet.collector` no está instalado** (la plantilla v3 no lo trae): agregarlo en la Etapa 2 a `Domain.Tests` para medir la cobertura >90 %.
 - Warning LF→CRLF al commitear: evaluar un `.gitattributes` más adelante.
 - Lenguaje del dominio: se usa **jugador** (no "cliente") en historias y features. Ojo: el REPASO usa `ClienteId` en el código; decidir el nombre al llegar a la Etapa 2.
+- **Decisión R3 (2026-11-07):** se puede reservar hasta 14 días exactos hacia adelante (con "hoy" lunes 2/11 10:00, el lunes 16 a las 09:00 entra y el martes 17 no). Ese borde va a ser un test en la Etapa 2.
 - Turnos fijos semanales: candidata para la Etapa 13 (ya figura en Extras); choca con R3 y R9, así que si entra necesita una regla nueva en el ROADMAP.
