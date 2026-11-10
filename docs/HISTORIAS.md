@@ -9,7 +9,7 @@ Cada historia va a ser un issue de GitHub (paso 1.6). Los criterios de aceptaci�
 | H1 | Como jugador quiero ver los turnos libres de un día con su precio para elegir el que más me convenga. | R1, R2, R5 |
 | H2 | Como jugador quiero reservar un turno libre para asegurarme la cancha. | R1, R2, R3, R4, R5, R6, R9 |
 | H3 | Como jugador quiero ver mis reservas para saber cuándo juego y en qué estado está cada una. | — |
-| H4 | Como jugador quiero cancelar mi reserva para liberar el turno si no puedo ir y saber si recupero la seña. | R8 |
+| H4 | Como jugador quiero cancelar mi reserva para liberar el turno si no puedo ir y saber si recupero la seña. | R8, R11 |
 | H5 | Como dueño quiero confirmar la seña de una reserva para que el turno quede asegurado. | R7, R10 |
 | H6 | Como dueño quiero ver la agenda del día con los datos de quien reservó para saber a quién espero y poder contactarlo. | R10 |
 | H7 | Como dueño quiero bloquear un horario para hacer mantenimiento sin que nadie lo reserve. | R4, R10 |
@@ -48,6 +48,26 @@ Todos los criterios usan este complejo:
 - La Cancha 3 a las 19:00 si ya hay una reserva de 18:00 a 19:30, porque se pisan.
 - Entre las 15:00 y las 17:00 si el dueño bloqueó ese horario por mantenimiento.
 - Si ya tengo 2 reservas activas a futuro.
+
+### H4 · Cancelar una reserva
+
+Para estos criterios tengo una reserva **confirmada** de la Cancha 1 el sábado 7 a las 20:00, con seña de $9.000. Cada criterio dice en qué momento cancelo.
+
+**Se puede cancelar**
+
+- Si cancelo el jueves 5 a las 19:00 (faltan 25 h), la reserva queda cancelada y recupero los $9.000 de seña.
+- Si cancelo el viernes 6 a las 20:00 (faltan exactamente 24 h), recupero la seña.
+- Si cancelo el viernes 6 a las 20:01 (faltan 23 h 59 min), la reserva queda cancelada pero pierdo la seña.
+- Si cancelo el sábado 7 a las 19:00 (falta 1 h), la reserva queda cancelada y pierdo la seña.
+- Si la reserva todavía está *pendiente de seña*, se cancela y no hay seña que devolver ni que perder.
+- Antes de confirmar la cancelación, se me avisa si voy a recuperar la seña o no.
+- Después de cancelar, otro jugador puede reservar la Cancha 1 el sábado 7 a las 20:00.
+
+**No se puede cancelar**
+
+- Una reserva de otro jugador.
+- Una reserva que ya estaba cancelada: se me avisa y no cambia nada.
+- Un turno que ya empezó, por ejemplo el sábado 7 a las 20:30.
 
 ## Para más adelante
 
