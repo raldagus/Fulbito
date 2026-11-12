@@ -27,7 +27,8 @@ Todo test y toda feature Gherkin sale de esta lista. Si aparece una regla nueva,
 | R8 | Se puede cancelar antes de que empiece el turno. Con 24 h o más de anticipación se devuelve la seña; con menos, la seña se pierde. |
 | R9 | Un jugador puede tener como máximo 2 reservas activas a futuro. |
 | R10 | Solo el dueño del complejo puede confirmar señas, bloquear horarios y marcar "no asistió". |
-| R11 | Solo el jugador que hizo la reserva puede cancelarla. |
+| R11 | Solo el jugador que hizo la reserva puede cancelarla. Excepción: el dueño del complejo puede cancelar una reserva de su complejo, y en ese caso siempre se devuelve la seña. |
+| R12 | Un bloqueo sigue la grilla de 30 minutos, está dentro del horario de apertura, no puede estar en el pasado y no puede superponerse con reservas activas ni con otros bloqueos. No tiene límite de anticipación. |
 
 ---
 
@@ -178,7 +179,7 @@ Orden sugerido. Cada regla es uno o más ciclos 🔴🟢🔵:
 2. Registro y login que devuelven un JWT con el rol.
 3. Roles Jugador, Dueño y Admin, y políticas de autorización.
 3b. **Alta de complejos y dueños (H8):** endpoint solo para Admin que crea un complejo y le asigna su dueño.
-4. R10: el dueño solo opera sobre **su** complejo, y R11: el jugador solo cancela **sus** reservas (autorización por recurso, dentro del handler).
+4. R10: el dueño solo opera sobre **su** complejo, y R11: el jugador solo cancela **sus** reservas y el dueño, las de **su** complejo (autorización por recurso, dentro del handler).
 5. Tests de integración: 401 sin token, 403 con otro rol o con el dueño de otro complejo.
 6. CORS configurado solo para el dominio del front.
 

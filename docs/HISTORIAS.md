@@ -12,8 +12,9 @@ Cada historia va a ser un issue de GitHub (paso 1.6). Los criterios de aceptaci�
 | H4 | Como jugador quiero cancelar mi reserva para liberar el turno si no puedo ir y saber si recupero la seña. | R8, R11 |
 | H5 | Como dueño quiero confirmar la seña de una reserva para que el turno quede asegurado. | R7, R9, R10 |
 | H6 | Como dueño quiero ver la agenda del día con los datos de quien reservó para saber a quién espero y poder contactarlo. | R10 |
-| H7 | Como dueño quiero bloquear un horario para hacer mantenimiento sin que nadie lo reserve. | R4, R10 |
+| H7 | Como dueño quiero bloquear un horario para hacer mantenimiento sin que nadie lo reserve. | R4, R10, R12 |
 | H8 | Como admin quiero dar de alta complejos y dueños para sumar nuevos complejos a la plataforma. | — |
+| H9 | Como dueño quiero cancelar una reserva de mi complejo para liberar la cancha ante un imprevisto, como una rotura, sin que el jugador pierda su seña. | R8, R11 |
 
 ## Criterios de aceptación
 
@@ -92,6 +93,28 @@ Para estos criterios, un jugador reservó la Cancha 1 para el sábado 7 a las 20
 - Desde las 10:30, otro jugador puede reservar la Cancha 1 el sábado 7 a las 20:00.
 - La reserva vencida deja de contar para el máximo de 2 reservas activas.
 
+### H7 · Bloquear un horario
+
+Para estos criterios, el dueño del complejo bloquea la Cancha 1. Hoy es el lunes 2 a las 10:00.
+
+**Se puede bloquear**
+
+- Si bloqueo el miércoles 4 de 15:00 a 17:00, y está libre, ese horario queda bloqueado.
+- Con ese bloqueo, ningún jugador puede reservar a las 15:00 ni a las 16:00.
+- Con ese bloqueo, un jugador sí puede reservar a las 14:00 y a las 17:00, porque los turnos quedan pegados al bloqueo sin pisarlo.
+- Puedo bloquear un día entero, por ejemplo el jueves 5 de 08:00 a 24:00.
+- Puedo bloquear con más de 14 días de anticipación, por ejemplo el lunes 30, porque el límite de 14 días es para las reservas de los jugadores.
+- Puedo bloquear de 15:00 a 17:00 aunque haya una reserva cancelada a las 15:00.
+
+**No se puede bloquear**
+
+- De 15:00 a 17:00 si hay una reserva pendiente de seña o confirmada a las 16:00: se rechaza y se me avisa qué reserva lo impide.
+- De 16:00 a 18:00 si ya hay un bloqueo de 15:00 a 17:00.
+- De 15:10 a 17:00, porque los bloqueos siguen la grilla de 30 minutos.
+- De 07:00 a 09:00, porque el complejo abre a las 08:00.
+- Hoy de 08:00 a 09:00, porque ya pasó.
+- Si quien bloquea no es el dueño de este complejo (un jugador o el dueño de otro complejo).
+
 ## Para más adelante
 
 Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas al `ROADMAP.md`.
@@ -101,4 +124,11 @@ Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas 
 - **Recordatorios.** Como jugador quiero recibir un recordatorio antes de mi turno para no olvidarme. La Etapa 13 lo plantea por email, el día anterior; acá se pidió 3 horas antes.
 - **Turnos fijos.** Como jugador quiero reservar el mismo día y horario todas las semanas para asegurarle la cancha a mi grupo. Choca con R3 (14 días de anticipación) y R9 (2 reservas activas).
 - **Más tiempo para confirmar la seña.** Como dueño quiero más de 30 minutos para confirmar la seña, para no perder reservas ya pagadas si me demoro. Puede ser un margen fijo mayor (por ejemplo, 45 minutos) o configurable por complejo con 30 por defecto, como el porcentaje de seña de R6. Costo: el turno queda bloqueado más tiempo para los demás jugadores. Si entra, primero se cambia R7.
+- **Evitar abusos en las cancelaciones del dueño (R11).** Ideas para que un dueño no use H9 para cancelar reservas de jugadores que no le caen bien:
+  - **Cierre de emergencia:** cerrar la cancha sin fricción cancelando *todas* las reservas del horario. No puede discriminar a nadie. Es una regla nueva que convive con R12, porque R12 rechaza los bloqueos comunes sobre reservas activas.
+  - **Motivo obligatorio:** cada cancelación individual del dueño exige un motivo, que se le muestra al jugador.
+  - **Turno sin reservar:** el horario cancelado no se puede reservar para otro jugador durante un tiempo. Costo: si la emergencia se resuelve rápido, el dueño pierde ingresos sin haber abusado.
+  - **Registro:** la reserva cancelada guarda quién la canceló, cuándo y por qué. No hace falta otra tabla, porque la reserva no se borra.
+  - **Alertas:** cuando un dueño cancela muy por encima del promedio de la plataforma, cuando cancela y el turno se ocupa enseguida con otro jugador, o cuando cancela una y otra vez al mismo jugador. Además, un botón de reclamo para el jugador.
+  - **Trade-off:** las alertas disparan una revisión, no una sanción automática, para no castigar a un complejo con mala suerte.
 - **Cambiar la fecha.** Como jugador quiero mover mi reserva a otro turno para no tener que cancelarla. Falta definir qué pasa con la seña.
