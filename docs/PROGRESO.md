@@ -3,7 +3,7 @@
 Claude Code actualiza este archivo al final de cada paso. Vos también podés editarlo.
 
 **Etapa actual:** 1 · Descubrimiento
-**Próximo paso:** 1.2 Criterios de aceptación (en curso: H2, H4 y H5 hechas; faltan H1, H3, H6–H8)
+**Próximo paso:** 1.2 Criterios de aceptación (en curso: H2, H4, H5 y H7 hechas; faltan H1, H3, H6, H8 y H9)
 
 **GitHub Project:** https://github.com/users/raldagus/projects/1
 
@@ -38,6 +38,7 @@ Claude Code actualiza este archivo al final de cada paso. Vos también podés ed
 - [ ] 1.2 Criterios de aceptación (en curso): datos de ejemplo fijos (complejo 08–24 h, pico desde 18:00, "hoy" = lunes 2/11/2026 10:00) y H2 con 6 criterios positivos y 9 negativos, incluidos superposición exacta, parcial y turnos pegados · REPASO §14 §6 §8 · commit 31834b9
   - H4 (tu turno, revisado): 7 criterios positivos y 3 negativos, con el borde de 24 h exactas. R8 ampliada ("antes de que empiece el turno") y regla nueva **R11** (solo quien reservó cancela), sumada a la Etapa 8 junto con R10 · commit 9b62805
   - H5: 3 criterios positivos, 5 negativos y 2 de "si nadie confirma" (el turno se libera y la reserva deja de contar para R9). El vencimiento se evalúa con el "ahora" al confirmar, no con lo que dejó el proceso automático · REPASO §8 §10 · commit 20b189f
+  - H7 (tu turno, revisado): 6 criterios positivos y 6 negativos. Regla nueva **R12** (los bloqueos siguen la grilla, están dentro del horario de apertura, no pueden estar en el pasado ni superponerse, y no tienen límite de anticipación). **R11** con una excepción: el dueño puede cancelar reservas de su complejo y siempre se devuelve la seña, lo que da lugar a la historia nueva **H9** (sus criterios los escribe Agustina). Las ideas contra el abuso quedaron en "Para más adelante" · commit 8941e83
 
 ## Preguntas para repasar
 
@@ -57,6 +58,7 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 - (§19 §25) Historias de usuario (1.1): se enfocó en funcionalidades periféricas (reportes, recordatorios, turnos fijos) y **olvidó la historia central, "reservar un turno"**, más confirmar seña y bloquear. Mezcló roles (admin viendo datos de reservas → es el dueño) y un beneficio falso ("para no perder mi seña", cuando R8 dice que con menos de 24 h se pierde). Para chequear: cruzar las historias con las reglas y ver que ninguna quede sin cubrir.
 - (§14) Criterios de H2: cubrió R1 (incluido el turno que termina después del cierre), R3 (14 días) y R9. **Le faltó R4, la regla central** (turno ocupado, bloqueo, cancelada que libera), más el pasado (R3), la grilla (R2), el precio (R5) y el estado *pendiente de seña* (R6). Usó datos vagos ("esa misma semana") y "horario laboral" en vez de "horario de apertura". Método: recorrer las reglas una por una, con un criterio positivo y uno negativo por regla y datos fijos.
 - (§14) Criterios de H4 (tu turno): puso "menos de 24 h" en "No se puede cancelar" aunque igual se cancela (mezcló **¿puedo cancelar?** con **¿recupero la seña?**). Dijo que una reserva pendiente de seña no se puede cancelar, lo que contradice R6 (ya es una reserva: ocupa el turno y cuenta para R9). Usó un borde impreciso ("menos de 23:59 h") e incluyó un proceso fuera del sistema ("la cancha se comunica"). Bien: el permiso de quien reservó y el turno que se libera.
+- (§14) Criterios de H7 (tu turno): **muy buenas decisiones con sus porqués** (rechazar el bloqueo sobre una reserva, no superponer bloqueos, la grilla), pero escribió **reglas y no criterios**: sin datos concretos, sin lado positivo y sin el "para qué" (comprobar que nadie reserva sobre el bloqueo). Faltó el pasado y precisar "dueño **de este** complejo". Volvió a escribir "cliente" en vez de jugador (2.ª vez). No vio el choque con R11 ("el dueño cancela", cuando solo podía el jugador).
 - (§25) Pedido en mitad del sprint: bien (preguntar el porqué, al backlog, no tocar el sprint). Faltó: la regla nueva se escribe primero en la tabla del ROADMAP y se explica su impacto en R3/R9.
 - (§25) Recorrido de un issue hasta Done: buen orden general y buena mención de TDD y de la revisión del diff. Faltó decir qué mueve la tarjeta (`In Progress` a mano; a `Done` la lleva el workflow *Item closed* del Project, porque `Closes #7` solo cierra el issue) y el sprint (`Iteration`). Ojo: contó como actual el CI obligatorio, que todavía no existe (workflow en la Etapa 5, required checks en la 12).
 
