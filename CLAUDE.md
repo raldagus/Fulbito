@@ -114,3 +114,4 @@ cd frontend && npm run dev | npm test | npx playwright test
 - `/siguiente` → retoma desde PROGRESO y arranca el próximo paso con el ciclo completo.
 - `/repaso <tema>` → explica un tema del REPASO con un ejemplo del proyecto y 3 preguntas.
 - `/entrevista` → simulacro de entrevista con 5 preguntas sobre lo hecho hasta ahora.
+- `/revisar-criterios <historia> [criterios pegados]` → revisa los criterios de aceptación con el checklist: primero autoevaluación, después marca qué falla y en qué criterio, sin reescribirlos.
