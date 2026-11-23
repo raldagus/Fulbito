@@ -3,7 +3,7 @@
 Claude Code actualiza este archivo al final de cada paso. Vos también podés editarlo.
 
 **Etapa actual:** 1 · Descubrimiento
-**Próximo paso:** 1.2 Criterios de aceptación (en curso: H2, H4, H5 y H7 hechas; faltan H1, H3, H6, H8 y H9)
+**Próximo paso:** 1.2 Criterios de aceptación (en curso: H1, H2, H4, H5 y H7 hechas; faltan H3, H6, H8 y H9)
 
 **GitHub Project:** https://github.com/users/raldagus/projects/1
 
@@ -39,6 +39,8 @@ Claude Code actualiza este archivo al final de cada paso. Vos también podés ed
   - H4 (tu turno, revisado): 7 criterios positivos y 3 negativos, con el borde de 24 h exactas. R8 ampliada ("antes de que empiece el turno") y regla nueva **R11** (solo quien reservó cancela), sumada a la Etapa 8 junto con R10 · commit 9b62805
   - H5: 3 criterios positivos, 5 negativos y 2 de "si nadie confirma" (el turno se libera y la reserva deja de contar para R9). El vencimiento se evalúa con el "ahora" al confirmar, no con lo que dejó el proceso automático · REPASO §8 §10 · commit 20b189f
   - H7 (tu turno, revisado): 6 criterios positivos y 6 negativos. Regla nueva **R12** (los bloqueos siguen la grilla, están dentro del horario de apertura, no pueden estar en el pasado ni superponerse, y no tienen límite de anticipación). **R11** con una excepción: el dueño puede cancelar reservas de su complejo y siempre se devuelve la seña, lo que da lugar a la historia nueva **H9** (sus criterios los escribe Agustina). Las ideas contra el abuso quedaron en "Para más adelante" · commit 8941e83
+  - H1: 12 criterios de consulta (qué turnos aparecen, precio, qué deja de estar libre, tiempo). Precios de la Cancha 3 en los datos de ejemplo (valle $24.000, pico $36.000). Agustina revisó con el checklist y pidió separar un criterio que mezclaba tres situaciones y completar los inicios bloqueados por la reserva de 20:00 a 21:00 · REPASO §9 §10 §14 · commit 923a64f
+  - Comando `/revisar-criterios <historia> [criterios pegados]` con el checklist (datos concretos, lado positivo, "para qué", una situación y un resultado, lenguaje del dominio): primero autoevaluación, después marca qué falla y dónde, sin reescribir · commit d832439
 
 ## Preguntas para repasar
 
@@ -79,5 +81,7 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 - Lenguaje del dominio: se usa **jugador** (no "cliente") en historias y features. Ojo: el REPASO usa `ClienteId` en el código; decidir el nombre al llegar a la Etapa 2.
 - **Decisión R3 (2026-11-07):** se puede reservar hasta 14 días exactos hacia adelante (con "hoy" lunes 2/11 10:00, el lunes 16 a las 09:00 entra y el martes 17 no). Ese borde va a ser un test en la Etapa 2.
 - **Decisión R7 (2026-11-10):** se mantienen 30 minutos. La reserva vence en `ahora >= creada + 30 min`: intervalo `[creada, creada + 30 min)`, coherente con `[inicio, fin)` de R4. Creada a las 10:00, se confirma hasta las 10:29 y a las 10:30 ya venció. La idea de un margen mayor o configurable por complejo quedó en "Para más adelante" de `HISTORIAS.md`.
+- **Grilla de disponibilidad (H1):** se muestran todos los turnos como *libre* (con precio) o *no disponible*, como piden las Etapas 4 y 10. El estado exacto que ve el front (ocupado, pendiente, bloqueado) se decide en la Etapa 10. Regla útil: una reserva bloquea los inicios entre `inicio − duración del turno` y `fin`, sin incluir ninguno de los dos extremos → (duración reserva + duración turno) / 30 − 1 inicios.
+- **Pendiente para la Etapa 2:** si un turno que empieza justo "ahora" cuenta como pasado (borde de R3).
 - **Pendiente para la Etapa 2:** en qué estado queda una reserva vencida. El enum del REPASO §2 no tiene `Vencida`; decidir si es un estado propio o se usa `Cancelada`.
 - Turnos fijos semanales: candidata para la Etapa 13 (ya figura en Extras); choca con R3 y R9, así que si entra necesita una regla nueva en el ROADMAP.
