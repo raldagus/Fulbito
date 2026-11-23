@@ -6,7 +6,7 @@ Cada historia va a ser un issue de GitHub (paso 1.6). Los criterios de aceptaci�
 
 | # | Historia | Reglas |
 |---|---|---|
-| H1 | Como jugador quiero ver los turnos libres de un día con su precio para elegir el que más me convenga. | R1, R2, R5 |
+| H1 | Como jugador quiero ver los turnos libres de un día con su precio para elegir el que más me convenga. | R1, R2, R3, R4, R5 |
 | H2 | Como jugador quiero reservar un turno libre para asegurarme la cancha. | R1, R2, R3, R4, R5, R6, R9 |
 | H3 | Como jugador quiero ver mis reservas para saber cuándo juego y en qué estado está cada una. | — |
 | H4 | Como jugador quiero cancelar mi reserva para liberar el turno si no puedo ir y saber si recupero la seña. | R8, R11 |
@@ -24,8 +24,36 @@ Todos los criterios usan este complejo:
 
 - Abre de 08:00 a 24:00. Horario pico: desde las 18:00.
 - **Cancha 1** (fútbol 5): turnos de 60 minutos. Valle $20.000, pico $30.000.
-- **Cancha 3** (pádel): turnos de 90 minutos.
+- **Cancha 3** (pádel): turnos de 90 minutos. Valle $24.000, pico $36.000.
 - Hoy es el lunes 2 de noviembre de 2026, a las 10:00.
+
+### H1 · Ver turnos libres
+
+Para estos criterios consulto el miércoles 4, salvo que el criterio diga otro día. Cada turno aparece como *libre* (con su precio) o *no disponible*.
+
+**Qué turnos aparecen**
+
+- Con el día vacío, la Cancha 1 muestra turnos de 60 minutos cada 30 minutos: el primero a las 08:00 y el último a las 23:00.
+- Con el día vacío, la Cancha 3 muestra turnos de 90 minutos: el primero a las 08:00 y el último a las 22:30, porque uno a las 23:00 terminaría después del cierre.
+
+**Precio**
+
+- En la Cancha 1, el turno de las 17:30 cuesta $20.000 (valle) y el de las 18:00, $30.000 (pico). El precio depende de la hora en que **empieza** el turno.
+- El sábado 7, todos los turnos libres de la Cancha 1 cuestan $30.000, y los de la Cancha 3, $36.000.
+
+**Qué deja de estar libre**
+
+- Si la Cancha 3 tiene una reserva de 18:00 a 19:30, los turnos de 17:00, 17:30, 18:00, 18:30 y 19:00 aparecen no disponibles. Los de 16:30 y 19:30 siguen libres.
+- Si la Cancha 1 tiene una reserva *pendiente de seña* de 20:00 a 21:00, los turnos de 19:30, 20:00 y 20:30 aparecen no disponibles. Los de 19:00 y 21:00 siguen libres.
+- Si esa reserva de las 20:00 está cancelada, el turno de las 20:00 aparece libre a $30.000.
+- Si esa reserva de las 20:00 se creó hoy a las 09:00 y nadie confirmó la seña, a las 10:00 ya venció y el turno de las 20:00 aparece libre a $30.000, aunque el sistema todavía no la haya liberado.
+- Si la Cancha 1 tiene un bloqueo de 15:00 a 17:00, los turnos de 14:30 a 16:30 aparecen no disponibles. Los de 14:00 y 17:00 siguen libres.
+- Si la Cancha 1 tiene una reserva de 18:00 a 19:00, el turno de las 18:00 de la Cancha 3 sigue libre a $36.000.
+
+**El tiempo**
+
+- Si consulto hoy, lunes 2 a las 10:00, los turnos que empiezan antes de las 10:00 aparecen no disponibles. El de las 10:30 está libre.
+- Si consulto el martes 17, ningún turno está libre, porque es más de 14 días hacia adelante.
 
 ### H2 · Reservar un turno
 
