@@ -78,6 +78,46 @@ Para estos criterios consulto el miércoles 4, salvo que el criterio diga otro d
 - Entre las 15:00 y las 17:00 si el dueño bloqueó ese horario por mantenimiento.
 - Si ya tengo 2 reservas activas a futuro.
 
+### H3 · Ver mis reservas
+
+Para estos criterios consulto hoy, lunes 2 a las 10:00, y tengo estas reservas:
+
+| | Cancha | Turno | Precio | Seña | Estado |
+|---|---|---|---|---|---|
+| A | Cancha 1 | sábado 7, 20:00 a 21:00 | $30.000 | $9.000 | *confirmada* |
+| B | Cancha 3 | miércoles 4, 15:00 a 16:30 | $24.000 | $7.200 | *pendiente de seña*, creada hoy a las 09:50 |
+| C | Cancha 1 | jueves 29/10, 19:00 a 20:00 | $30.000 | $9.000 | *confirmada* |
+| D | Cancha 1 | sábado 7, 18:00 a 19:00 | $30.000 | $9.000 | *cancelada* hoy a las 09:00, con la seña devuelta |
+| E | Cancha 3 | sábado 31/10, 10:00 a 11:30 | $36.000 | $10.800 | *no asistió* |
+
+**Qué reservas aparecen**
+
+- Veo mis 5 reservas: A, B, C, D y E.
+- Una reserva de otro jugador en la Cancha 1 el miércoles 4 a las 18:00 no aparece en mi lista.
+- Si no tengo ninguna reserva, se me avisa que todavía no reservé y se me ofrece ver los turnos libres.
+
+**Próximas e historial**
+
+- En *Próximas* veo primero B (miércoles 4) y después A (sábado 7): la más cercana primero.
+- En *Historial* veo D (sábado 7), después E (sábado 31/10) y por último C (jueves 29/10): la más reciente primero.
+- D está en el historial aunque su turno todavía no llegó, porque está cancelada.
+- A sigue en *Próximas* el sábado 7 a las 20:30, mientras se juega, y pasa al historial a las 21:00, cuando termina.
+- C aparece *confirmada*: que ya se jugó se ve porque está en el historial, no porque cambie de estado.
+
+**Qué muestra cada reserva**
+
+- B muestra el complejo, la Cancha 3, el miércoles 4 de 15:00 a 16:30, el precio $24.000, la seña $7.200 y el estado *pendiente de seña*.
+- A muestra $30.000, el precio con el que se reservó, aunque el complejo cambie sus precios después.
+- E aparece como *no asistió*.
+- D aparece *cancelada* y con la seña devuelta.
+- Si el dueño hubiera cancelado D, se vería igual: *cancelada* y con la seña devuelta.
+
+**El tiempo**
+
+- A las 10:00, B avisa que la seña se tiene que confirmar antes de las 10:20.
+- Si consulto a las 10:20 y nadie confirmó la seña, B aparece *vencida* en el historial, aunque el sistema todavía no la haya liberado.
+- A las 10:00, A indica que si la cancelo ahora recupero la seña. Si consulto el viernes 6 a las 20:01, indica que la perdería.
+
 ### H4 · Cancelar una reserva
 
 Para estos criterios tengo una reserva **confirmada** de la Cancha 1 el sábado 7 a las 20:00, con seña de $9.000. Cada criterio dice en qué momento cancelo.
