@@ -3,7 +3,7 @@
 Claude Code actualiza este archivo al final de cada paso. Vos también podés editarlo.
 
 **Etapa actual:** 1 · Descubrimiento
-**Próximo paso:** 1.2 Criterios de aceptación (en curso: H1, H2, H4, H5 y H7 hechas; faltan H3, H6, H8 y H9)
+**Próximo paso:** 1.2 Criterios de aceptación (en curso: H1, H2, H3, H4, H5 y H7 hechas; faltan H6, H8 y H9)
 
 **GitHub Project:** https://github.com/users/raldagus/projects/1
 
@@ -41,6 +41,7 @@ Claude Code actualiza este archivo al final de cada paso. Vos también podés ed
   - H7 (tu turno, revisado): 6 criterios positivos y 6 negativos. Regla nueva **R12** (los bloqueos siguen la grilla, están dentro del horario de apertura, no pueden estar en el pasado ni superponerse, y no tienen límite de anticipación). **R11** con una excepción: el dueño puede cancelar reservas de su complejo y siempre se devuelve la seña, lo que da lugar a la historia nueva **H9** (sus criterios los escribe Agustina). Las ideas contra el abuso quedaron en "Para más adelante" · commit 8941e83
   - H1: 12 criterios de consulta (qué turnos aparecen, precio, qué deja de estar libre, tiempo). Precios de la Cancha 3 en los datos de ejemplo (valle $24.000, pico $36.000). Agustina revisó con el checklist y pidió separar un criterio que mezclaba tres situaciones y completar los inicios bloqueados por la reserva de 20:00 a 21:00 · REPASO §9 §10 §14 · commit 923a64f
   - Comando `/revisar-criterios <historia> [criterios pegados]` con el checklist (datos concretos, lado positivo, "para qué", una situación y un resultado, lenguaje del dominio): primero autoevaluación, después marca qué falla y dónde, sin reescribir · commit d832439
+  - H3: 16 criterios sobre 5 reservas fijas (A–E): qué aparece, *Próximas* (la más cercana primero) e *Historial* (la más reciente primero), qué muestra cada una y el tiempo. Agustina recorrió las reglas una por una y encontró los huecos (pasadas, orden, vencer mientras se mira). Decisiones: una confirmada pasada **no** cambia de estado (se ve en el historial); una cancelada va al historial aunque su turno sea futuro; se pasa al historial cuando el turno **termina**; el precio y la seña se muestran como se pactaron (snapshot); "vencida" y la seña que se recuperaría se calculan con el "ahora" de la consulta. **No asistió** se muestra en H3 y se va a cubrir como criterio en **H6** (la historia tiene que decir que el dueño lo marca) · REPASO §8 §14 · commit d7295ae
 
 ## Preguntas para repasar
 
@@ -48,6 +49,7 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 
 <!-- - (§10) ¿Qué pasa si dos usuarios reservan a la vez? → faltó mencionar el error 2627/2601 de clave duplicada -->
 - (§1) Se commiteó un `.env` con contraseña en un repo público y después se agregó al `.gitignore`: ¿está resuelto? → creyó que `.gitignore` oculta el commit. `.gitignore` no oculta nada ni saca archivos ya trackeados; el secreto queda en la historia. Respuesta: **rotar la credencial primero**, `git rm --cached`, limpiar la historia si hace falta (filter-repo/BFG) y prevenir con push protection.
+  - **Repaso 2026-11-26 (mejoró mucho):** orden correcto (rotar primero) y prevención completa. Faltó el porqué de rotar primero (forks, clones y bots ya pudieron copiar el secreto) y revisar los logs de acceso de la base. Sintaxis: `git rm --cached .env`.
 - (§1) ¿Qué pasa con `git push origin main` si `main` está protegida? → respondió que "cambia la rama troncal". En realidad GitHub **rechaza** el push (la regla exige PR); pushear una feature branch sí se acepta y `main` solo cambia al mergear el PR.
 - (§22) ¿Por qué desde SSMS no funciona `Server=sql,1433`? → dijo que "igual usaría localhost". En realidad **no resuelve**: `sql` y `fulbito-sql-1` son nombres del DNS interno de la red de Compose, solo visibles para otros contenedores. Desde el host se entra por el puerto publicado (`localhost,1433`); contenedor a contenedor, por `sql,1433`.
 - (§4) ¿A qué referencian los proyectos de tests? → mezcló referencias con "los tests tienen que ser independientes". La independencia es de **estado en ejecución** (un test no depende de otro); las referencias son de **compilación**: cada proyecto de tests referencia la capa que prueba (Domain.Tests→Domain, Application.Tests→Application, Api.IntegrationTests→Api, Specs→Application). Ningún proyecto de `src` referencia a `tests`.
@@ -83,5 +85,6 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 - **Decisión R7 (2026-11-10):** se mantienen 30 minutos. La reserva vence en `ahora >= creada + 30 min`: intervalo `[creada, creada + 30 min)`, coherente con `[inicio, fin)` de R4. Creada a las 10:00, se confirma hasta las 10:29 y a las 10:30 ya venció. La idea de un margen mayor o configurable por complejo quedó en "Para más adelante" de `HISTORIAS.md`.
 - **Grilla de disponibilidad (H1):** se muestran todos los turnos como *libre* (con precio) o *no disponible*, como piden las Etapas 4 y 10. El estado exacto que ve el front (ocupado, pendiente, bloqueado) se decide en la Etapa 10. Regla útil: una reserva bloquea los inicios entre `inicio − duración del turno` y `fin`, sin incluir ninguno de los dos extremos → (duración reserva + duración turno) / 30 − 1 inicios.
 - **Pendiente para la Etapa 2:** si un turno que empieza justo "ahora" cuenta como pasado (borde de R3).
+- **Pendiente para la Etapa 3 (trampa de `TurnosOcupados`):** una reserva *pendiente de seña* vencida (R7) se deduce del "ahora" (`EstaVencida(ahora)`), pero sus slots siguen en `TurnosOcupados` hasta que corre la limpieza. Resultado: el dominio dice "libre" y la base rechaza el INSERT de la reserva nueva por clave duplicada en `(CanchaId, SlotInicio)`. Resolverlo en el handler de crear reserva: liberar los slots de las reservas vencidas de esa cancha (y pasar la reserva a su estado de vencida) **dentro de la misma transacción**, antes de insertar. Testearlo en la Etapa 5 contra SQL Server real.
 - **Pendiente para la Etapa 2:** en qué estado queda una reserva vencida. El enum del REPASO §2 no tiene `Vencida`; decidir si es un estado propio o se usa `Cancelada`.
 - Turnos fijos semanales: candidata para la Etapa 13 (ya figura en Extras); choca con R3 y R9, así que si entra necesita una regla nueva en el ROADMAP.
