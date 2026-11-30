@@ -29,6 +29,7 @@ Todo test y toda feature Gherkin sale de esta lista. Si aparece una regla nueva,
 | R10 | Solo el dueño del complejo puede confirmar señas, bloquear horarios y marcar "no asistió". |
 | R11 | Solo el jugador que hizo la reserva puede cancelarla. Excepción: el dueño del complejo puede cancelar una reserva de su complejo, y en ese caso siempre se devuelve la seña. |
 | R12 | Un bloqueo sigue la grilla de 30 minutos, está dentro del horario de apertura, no puede estar en el pasado y no puede superponerse con reservas activas ni con otros bloqueos. No tiene límite de anticipación. |
+| R13 | Solo una reserva *confirmada* se puede marcar como *no asistió*, y desde que empieza el turno. La seña no se devuelve. Una reserva marcada como *no asistió* deja de estar activa. |
 
 ---
 
