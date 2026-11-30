@@ -8,10 +8,10 @@ Cada historia va a ser un issue de GitHub (paso 1.6). Los criterios de aceptaci�
 |---|---|---|
 | H1 | Como jugador quiero ver los turnos libres de un día con su precio para elegir el que más me convenga. | R1, R2, R3, R4, R5 |
 | H2 | Como jugador quiero reservar un turno libre para asegurarme la cancha. | R1, R2, R3, R4, R5, R6, R9 |
-| H3 | Como jugador quiero ver mis reservas para saber cuándo juego y en qué estado está cada una. | — |
+| H3 | Como jugador quiero ver mis reservas para saber cuándo juego y en qué estado está cada una. | R5, R6, R7, R8, R13 |
 | H4 | Como jugador quiero cancelar mi reserva para liberar el turno si no puedo ir y saber si recupero la seña. | R8, R11 |
 | H5 | Como dueño quiero confirmar la seña de una reserva para que el turno quede asegurado. | R7, R9, R10 |
-| H6 | Como dueño quiero ver la agenda del día con los datos de quien reservó para saber a quién espero y poder contactarlo. | R10 |
+| H6 | Como dueño quiero ver la agenda del día con los datos de quien reservó, y marcar quién no vino, para saber a quién espero, poder contactarlo y dejar registradas las ausencias. | R7, R10, R13 |
 | H7 | Como dueño quiero bloquear un horario para hacer mantenimiento sin que nadie lo reserve. | R4, R10, R12 |
 | H8 | Como admin quiero dar de alta complejos y dueños para sumar nuevos complejos a la plataforma. | — |
 | H9 | Como dueño quiero cancelar una reserva de mi complejo para liberar la cancha ante un imprevisto, como una rotura, sin que el jugador pierda su seña. | R8, R11 |
