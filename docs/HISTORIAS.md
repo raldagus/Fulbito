@@ -13,7 +13,7 @@ Cada historia va a ser un issue de GitHub (paso 1.6). Los criterios de aceptaci�
 | H5 | Como dueño quiero confirmar la seña de una reserva para que el turno quede asegurado. | R7, R9, R10 |
 | H6 | Como dueño quiero ver la agenda del día con los datos de quien reservó, y marcar quién no vino, para saber a quién espero, poder contactarlo y dejar registradas las ausencias. | R7, R10, R13 |
 | H7 | Como dueño quiero bloquear un horario para hacer mantenimiento sin que nadie lo reserve. | R4, R10, R12 |
-| H8 | Como admin quiero dar de alta complejos y dueños para sumar nuevos complejos a la plataforma. | — |
+| H8 | Como admin quiero dar de alta un complejo con sus canchas y asignarle su dueño para sumar nuevos complejos a la plataforma. | R14, R15 |
 | H9 | Como dueño quiero cancelar una reserva de mi complejo para liberar la cancha ante un imprevisto, como una rotura, sin que el jugador pierda su seña. | R8, R11 |
 
 ## Criterios de aceptación
