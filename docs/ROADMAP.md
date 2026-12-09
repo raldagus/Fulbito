@@ -30,6 +30,8 @@ Todo test y toda feature Gherkin sale de esta lista. Si aparece una regla nueva,
 | R11 | Solo el jugador que hizo la reserva puede cancelarla. Excepción: el dueño del complejo puede cancelar una reserva de su complejo, y en ese caso siempre se devuelve la seña. |
 | R12 | Un bloqueo sigue la grilla de 30 minutos, está dentro del horario de apertura, no puede estar en el pasado y no puede superponerse con reservas activas ni con otros bloqueos. No tiene límite de anticipación. |
 | R13 | Solo una reserva *confirmada* se puede marcar como *no asistió*, y desde que empieza el turno. La seña no se devuelve. Una reserva marcada como *no asistió* deja de estar activa. |
+| R14 | Un complejo tiene exactamente un dueño (un usuario ya registrado; un dueño puede tener varios complejos) y al menos una cancha. La apertura, el cierre y el inicio del pico siguen la grilla de 30 minutos, el cierre es posterior a la apertura y el pico empieza dentro del horario de apertura. Cada cancha dura 60 o 90 minutos y tiene precios de valle y de pico mayores a $0, con el pico no menor que el valle. La seña está entre 1 % y 100 % (30 % por defecto). |
+| R15 | Solo el admin puede dar de alta complejos y asignarles su dueño. |
 
 ---
 
