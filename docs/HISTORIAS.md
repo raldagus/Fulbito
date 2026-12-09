@@ -137,6 +137,7 @@ Para estos criterios tengo una reserva **confirmada** de la Cancha 1 el sábado 
 - Una reserva de otro jugador.
 - Una reserva que ya estaba cancelada: se me avisa y no cambia nada.
 - Un turno que ya empezó, por ejemplo el sábado 7 a las 20:30.
+- Una reserva *pendiente de seña* que ya venció: si se creó el lunes 2 a las 10:00 y la cancelo a las 10:30, se me avisa que ya venció y no cambia nada.
 
 ### H5 · Confirmar la seña
 
