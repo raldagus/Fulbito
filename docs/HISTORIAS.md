@@ -245,4 +245,5 @@ Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas 
   - **Registro:** la reserva cancelada guarda quién la canceló, cuándo y por qué. No hace falta otra tabla, porque la reserva no se borra.
   - **Alertas:** cuando un dueño cancela muy por encima del promedio de la plataforma, cuando cancela y el turno se ocupa enseguida con otro jugador, o cuando cancela una y otra vez al mismo jugador. Además, un botón de reclamo para el jugador.
   - **Trade-off:** las alertas disparan una revisión, no una sanción automática, para no castigar a un complejo con mala suerte.
+- **Deshacer "no asistió" (R13).** Como dueño quiero corregir una reserva que marqué como *no asistió* por error, para que el jugador no pierda la seña injustamente. Problema: al marcarla, el resto del turno se liberó y otro jugador pudo reservarlo, así que volver a dejarla *confirmada* puede chocar con R4. Si entra, primero se cambia R13.
 - **Cambiar la fecha.** Como jugador quiero mover mi reserva a otro turno para no tener que cancelarla. Falta definir qué pasa con la seña.
