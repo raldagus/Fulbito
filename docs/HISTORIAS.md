@@ -161,6 +161,52 @@ Para estos criterios, un jugador reservó la Cancha 1 para el sábado 7 a las 20
 - Desde las 10:30, otro jugador puede reservar la Cancha 1 el sábado 7 a las 20:00.
 - La reserva vencida deja de contar para el máximo de 2 reservas activas.
 
+### H6 · Ver la agenda y marcar "no asistió"
+
+Para estos criterios, el dueño del complejo mira la agenda del miércoles 4. Ese día hay:
+
+| | Cancha | Horario | Qué es | Jugador |
+|---|---|---|---|---|
+| A | Cancha 1 | 15:00 a 17:00 | bloqueo por mantenimiento | — |
+| B | Cancha 1 | 18:00 a 19:00 | reserva *confirmada*, $30.000, seña $9.000 | Lucía Gómez, 11 5555-0101 |
+| C | Cancha 1 | 20:00 a 21:00 | reserva *pendiente de seña*, creada hoy a las 09:50 | Martín Ruiz, 11 5555-0102 |
+| D | Cancha 1 | 21:00 a 22:00 | reserva *cancelada* | Sofía Díaz, 11 5555-0103 |
+| E | Cancha 3 | 19:30 a 21:00 | reserva *confirmada* | Pablo Torres, 11 5555-0104 |
+
+**Ver la agenda**
+
+- Si la consulto hoy a las 10:00, veo la Cancha 1 con A, B y C, en orden de horario, y la Cancha 3 con E.
+- B muestra el nombre y el teléfono de Lucía Gómez, para poder contactarla.
+- C aparece *pendiente de seña* y avisa que la seña se puede confirmar hasta las 10:20.
+- D no aparece, porque está cancelada.
+- Si la consulto a las 10:20 y nadie confirmó la seña de C, C ya no aparece, porque venció, aunque el sistema todavía no la haya liberado.
+- Una reserva de otro complejo el miércoles 4 a las 18:00 no aparece en mi agenda.
+- Si consulto un día sin reservas ni bloqueos, se me avisa que la agenda está vacía.
+
+**Quién ve la agenda**
+
+- Un jugador no puede ver la agenda del complejo.
+- El dueño de otro complejo no puede ver mi agenda.
+
+**Marcar "no asistió"**
+
+Para estos criterios, es el miércoles 4 y Lucía Gómez no vino a su turno de las 18:00 (B).
+
+*Se puede marcar*
+
+- Si marco B a las 18:00, cuando empieza el turno, queda *no asistió*. A las 17:59 todavía no se puede.
+- Si marco B a las 18:10, queda *no asistió* y Lucía pierde los $9.000 de seña.
+- Después de marcar B a las 18:10, otro jugador puede reservar la Cancha 1 a las 18:30.
+- Lucía ve B como *no asistió* en sus reservas.
+
+*No se puede marcar*
+
+- Una reserva *pendiente de seña*, aunque su turno ya haya empezado: si un jugador reservó a las 21:40 la Cancha 1 de 22:00 a 23:00, a las 22:00 la seña sigue pendiente (vence a las 22:10) y no hay seña pagada que perder.
+- D, porque está cancelada.
+- B si ya la marqué: se me avisa y no cambia nada.
+- B, una vez marcada, no puede volver a quedar *confirmada*.
+- Si quien marca no es el dueño de este complejo (un jugador o el dueño de otro complejo).
+
 ### H7 · Bloquear un horario
 
 Para estos criterios, el dueño del complejo bloquea la Cancha 1. Hoy es el lunes 2 a las 10:00.
