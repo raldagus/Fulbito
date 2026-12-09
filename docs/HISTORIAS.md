@@ -258,6 +258,27 @@ Para estos criterios, el admin da de alta el complejo *Los Álamos*: abre de 09:
 - Con una seña del 0 % o del 101 %. Con 1 % y con 100 % sí se acepta.
 - Si quien da de alta no es el admin (un dueño o un jugador).
 
+### H9 · El dueño cancela una reserva
+
+Para estos criterios, un jugador tiene una reserva **confirmada** de la Cancha 1 el sábado 7 a las 20:00, con seña de $9.000, y quien cancela es el dueño del complejo. Cada criterio dice en qué momento. Por ahora no se pide un motivo (ver "Para más adelante").
+
+**Se puede cancelar**
+
+- Si cancelo el jueves 5 a las 19:00 (faltan 25 h), la reserva queda cancelada y el jugador recupera los $9.000 de seña.
+- Si cancelo el sábado 7 a las 19:00 (falta 1 h), el jugador igual recupera la seña, porque la cancela el dueño.
+- Puedo cancelarla hasta el sábado 7 a las 19:59. A las 20:00 ya no, porque el turno empezó.
+- Si la reserva todavía está *pendiente de seña*, se cancela y no hay seña que devolver.
+- Antes de confirmar la cancelación, se me avisa que al jugador se le va a devolver la seña.
+- Después de cancelar, otro jugador puede reservar la Cancha 1 el sábado 7 a las 20:00.
+- El jugador ve la reserva *cancelada* y con la seña devuelta en sus reservas.
+- Si el jugador tenía 2 reservas activas a futuro, después de la cancelación puede hacer otra.
+
+**No se puede cancelar**
+
+- Una reserva de otro complejo: se rechaza aunque quien cancela sea dueño.
+- Una reserva que ya estaba cancelada: se me avisa y no cambia nada.
+- Una reserva *pendiente de seña* que ya venció: si se creó el lunes 2 a las 10:00 y la cancelo a las 10:30, se me avisa que ya venció y no cambia nada.
+
 ## Para más adelante
 
 Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas al `ROADMAP.md`.
