@@ -229,6 +229,35 @@ Para estos criterios, el dueño del complejo bloquea la Cancha 1. Hoy es el lune
 - Hoy de 08:00 a 09:00, porque ya pasó.
 - Si quien bloquea no es el dueño de este complejo (un jugador o el dueño de otro complejo).
 
+### H8 · Dar de alta un complejo
+
+Para estos criterios, el admin da de alta el complejo *Los Álamos*: abre de 09:00 a 23:00, horario pico desde las 19:00, sin indicar la seña, y con la **Cancha A** (fútbol 5, turnos de 60 minutos, valle $22.000, pico $32.000). Como dueño asigna a Diego Ferreyra, que ya está registrado como jugador con `diego@example.com`. Cada criterio dice qué dato cambia.
+
+**Se puede dar de alta**
+
+- Con esos datos, Los Álamos queda dado de alta, con Diego como dueño y la seña en 30 %.
+- Después del alta, Diego tiene el rol de dueño: puede ver la agenda de Los Álamos y bloquear horarios.
+- Después del alta, un jugador ve los turnos libres de la Cancha A: el primero a las 09:00 y el último a las 22:00. El de las 18:30 cuesta $22.000 y el de las 19:00, $32.000.
+- Si Diego ya es dueño de otro complejo, igual puede ser dueño de Los Álamos: queda como dueño de los dos.
+- Puedo cargar canchas de distinta duración, por ejemplo la Cancha A de 60 minutos y una Cancha B de pádel de 90 minutos.
+- Si indico una seña del 25 %, un turno de valle de la Cancha A tiene una seña de $5.500.
+- Si la Cancha A cuesta $22.000 en valle y en pico, se acepta: el complejo cobra lo mismo todo el día.
+
+**No se puede dar de alta**
+
+- Sin ninguna cancha.
+- Sin dueño.
+- Con dos dueños, por ejemplo Diego y otra persona.
+- Con un email que no es de ningún usuario registrado: se me avisa que esa persona primero se tiene que registrar.
+- Si cierra a la misma hora en que abre (de 09:00 a 09:00) o antes (de 09:00 a 08:00).
+- Si abre a las 09:15, porque los horarios siguen la grilla de 30 minutos.
+- Con el pico desde las 08:00, porque el complejo todavía no abrió. Desde las 23:00 tampoco, porque ya cerró. Desde las 22:30 sí se acepta.
+- Con una cancha de 45 minutos, porque los turnos duran 60 o 90.
+- Con un precio de $0.
+- Con el pico a $20.000 y el valle a $22.000, porque el pico no puede ser más barato.
+- Con una seña del 0 % o del 101 %. Con 1 % y con 100 % sí se acepta.
+- Si quien da de alta no es el admin (un dueño o un jugador).
+
 ## Para más adelante
 
 Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas al `ROADMAP.md`.
@@ -246,4 +275,5 @@ Quedan fuera del alcance actual. Si alguna entra, primero se agregan sus reglas 
   - **Alertas:** cuando un dueño cancela muy por encima del promedio de la plataforma, cuando cancela y el turno se ocupa enseguida con otro jugador, o cuando cancela una y otra vez al mismo jugador. Además, un botón de reclamo para el jugador.
   - **Trade-off:** las alertas disparan una revisión, no una sanción automática, para no castigar a un complejo con mala suerte.
 - **Deshacer "no asistió" (R13).** Como dueño quiero corregir una reserva que marqué como *no asistió* por error, para que el jugador no pierda la seña injustamente. Problema: al marcarla, el resto del turno se liberó y otro jugador pudo reservarlo, así que volver a dejarla *confirmada* puede chocar con R4. Si entra, primero se cambia R13.
+- **Complejos que cierran después de medianoche (R14).** Muchos complejos de fútbol 5 abren hasta la 01:00 o las 02:00, y hoy R14 exige que el cierre sea posterior a la apertura dentro del mismo día, así que no se pueden cargar. Afecta también a R1 (¿un turno de 00:30 a 01:30 es del día en que abrió el complejo o del siguiente?), a R5 (¿la madrugada del sábado es pico de fin de semana o sigue siendo viernes?) y a la agenda del día de H6. Si entra, primero se cambian R14 y R1.
 - **Cambiar la fecha.** Como jugador quiero mover mi reserva a otro turno para no tener que cancelarla. Falta definir qué pasa con la seña.
