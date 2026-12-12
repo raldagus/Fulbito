@@ -75,6 +75,7 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
 ## Dudas y notas
 
 <!-- Lo que quedó pendiente de entender o investigar -->
+- **Cambio de nivel (2026-12-12):** trabajamos a nivel junior, lo básico de cada tema y paso a paso (reglas en `CLAUDE.md`, sección "Nivel"). Una sola pregunta por paso, 3 a 5 escenarios por feature y lo avanzado marcado con "(extra)". En "Preguntas para repasar" se anota solo el tema. Los criterios que quedaron fuera de las features siguen en `HISTORIAS.md`.
 - **Cambio de plan (2026-10-29):** Microsoft bloqueó la creación de la cuenta ("Account creation has been blocked", 2026-10-26) y además Azure DevOps exige una suscripción de Azure con tarjeta para crear la organización. Se reemplaza Azure Boards por **GitHub Projects + Issues** (commits con `#<issue>` en vez de `AB#<id>`) y Azure Pipelines por **GitHub Actions** (gratis en repos públicos, sin grant). Los pasos 0.5–0.7 se reemplazan por el 0.5 (GitHub Project) y el viejo 0.8 pasa a ser 0.6. Azure DevOps y el deploy en Azure pueden sumarse más adelante; si se suma Azure, lo primero es la alerta de presupuesto.
 - Identidad de Git: autor = `user.name`/`user.email` de la config global (`raldagus <raldagus98@gmail.com>`); push = cuenta `raldagus` del Git Credential Manager. Verificar que ese mail esté agregado en GitHub (Settings → Emails) para que los commits se vinculen al perfil.
 - Contraseña de SQL cambiada en `.env` antes de crear el volumen `sqldata` → la clave nueva es la vigente.
