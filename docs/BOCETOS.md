@@ -7,6 +7,44 @@ Pantallas: grilla de turnos (H1), **confirmar reserva (H2)**, mis reservas (H3) 
 
 ---
 
+## Grilla de turnos (H1)
+
+El jugador elige un día y una cancha, y ve qué turnos puede reservar.
+
+```
+┌──────────────────────────────┐
+│ Turnos                       │
+├──────────────────────────────┤
+│ Fecha   [ Mié 4 de nov  ▾ ]  │
+│ Cancha  [ Cancha 1      ▾ ]  │
+├──────────────────────────────┤
+│  ...                         │
+│ [ 17:30   libre   $20.000 ]  │
+│ [ 18:00   libre   $30.000 ]  │
+│ [ 18:30   libre   $30.000 ]  │
+│ [ 19:00   libre   $30.000 ]  │
+│   19:30   no disponible      │
+│   20:00   no disponible      │
+│   20:30   no disponible      │
+│ [ 21:00   libre   $30.000 ]  │
+│  ...                         │
+└──────────────────────────────┘
+```
+
+Ejemplo: la Cancha 1 tiene una reserva de 20:00 a 21:00 (criterios de H1).
+
+**Datos**
+
+- Fecha y cancha elegidas.
+- Cada turno muestra la hora y su estado escrito: *libre* (con el precio) o *no disponible* (R4, R5). El estado no se marca solo con un color (§19).
+
+**Botones**
+
+- **Selector de fecha y de cancha:** cambian los turnos que se muestran.
+- **Cada turno libre es un botón:** lleva a *Confirmar reserva*. Los no disponibles no se pueden tocar.
+
+---
+
 ## Confirmar reserva (H2)
 
 El jugador eligió un turno libre en la grilla y está por reservarlo.
