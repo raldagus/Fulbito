@@ -3,7 +3,7 @@
 Qué datos y qué botones tiene cada pantalla. Sin diseño ni colores: eso se decide en las Etapas 9 y 10.
 Mobile-first (REPASO §19). Los ejemplos usan los datos de `HISTORIAS.md` ("hoy" es el lunes 2 de noviembre de 2026, a las 10:00).
 
-Pantallas: grilla de turnos (H1), **confirmar reserva (H2)**, mis reservas (H3) y agenda del dueño (H6).
+Pantallas, en el orden en que se usan: grilla de turnos (H1), confirmar reserva (H2), mis reservas (H3) y agenda del dueño (H6).
 
 ---
 
@@ -132,3 +132,61 @@ El jugador ve sus reservas: las próximas arriba y el historial abajo. Ejemplo c
 
 - **Cancelar:** solo en *Próximas*. Antes de cancelar, se pide confirmación con el mismo aviso sobre la seña (H4).
 - **Ver turnos libres:** solo cuando no hay reservas; lleva a la grilla.
+
+---
+
+## Agenda del dueño (H6)
+
+El dueño ve el día de su complejo, cancha por cancha. Ejemplo con los criterios de H6: miércoles 4, consultado el lunes 2 a las 10:00.
+
+```
+┌──────────────────────────────┐
+│ Agenda                       │
+├──────────────────────────────┤
+│ Fecha   [ Mié 4 de nov  ▾ ]  │
+│ [   Bloquear horario     ]   │
+├──────────────────────────────┤
+│ CANCHA 1                     │
+│ 15:00 a 17:00                │
+│   Bloqueado (mantenimiento)  │
+│                              │
+│ 18:00 a 19:00 · Confirmada   │
+│   Lucía Gómez                │
+│   11 5555-0101               │
+│   [ No asistió (desde 18:00)]│
+│   [ Cancelar ]               │
+│                              │
+│ 20:00 a 21:00 · Pendiente    │
+│   de seña                    │
+│   Martín Ruiz                │
+│   11 5555-0102               │
+│   ⓘ Se puede confirmar hasta │
+│     las 10:20.               │
+│   [ Confirmar seña ]         │
+│   [ Cancelar ]               │
+│                              │
+│ CANCHA 3                     │
+│ 19:30 a 21:00 · Confirmada   │
+│   Pablo Torres               │
+│   11 5555-0104               │
+│   [ No asistió (desde 19:30)]│
+│   [ Cancelar ]               │
+└──────────────────────────────┘
+```
+
+**Datos**
+
+- Fecha elegida y todas las canchas del complejo, cada una en orden de horario.
+- Cada reserva muestra horario, estado escrito, y nombre y teléfono del jugador para poder contactarlo.
+- Los bloqueos aparecen como *bloqueado*, sin jugador.
+- Una *pendiente de seña* avisa hasta qué hora se puede confirmar (R7).
+- No aparecen las canceladas ni las vencidas.
+- Sin reservas ni bloqueos: "La agenda de este día está vacía".
+
+**Botones**
+
+- **Selector de fecha:** cambia el día de la agenda.
+- **Bloquear horario:** para mantenimiento (H7, R12).
+- **Confirmar seña:** solo en una *pendiente de seña* (H5).
+- **No asistió:** solo en una *confirmada*, y habilitado desde que empieza el turno (R13). Antes se ve deshabilitado, con la hora desde la que se puede usar.
+- **Cancelar:** en cualquier reserva activa; el jugador recupera la seña (H9, R11). Antes de cancelar, se pide confirmación.
