@@ -3,7 +3,7 @@
 Claude Code actualiza este archivo al final de cada paso. Vos también podés editarlo.
 
 **Etapa actual:** 1 · Descubrimiento
-**Próximo paso:** 1.4 Bocetos simples de 4 pantallas (qué datos y qué botones tiene cada una)
+**Próximo paso:** 1.5 Diagrama entidad-relación básico (claves y relaciones, puede ser en Mermaid)
 
 **GitHub Project:** https://github.com/users/raldagus/projects/1
 
@@ -48,6 +48,7 @@ Claude Code actualiza este archivo al final de cada paso. Vos también podés ed
   - H8: el admin carga el complejo completo con sus canchas y asigna como dueño a un usuario ya registrado. 7 criterios positivos y 12 negativos sobre *Los Álamos* (un dato distinto por criterio). Agustina detectó que R14 no permite cerrar después de medianoche → "Para más adelante" (afecta R1, R5 y H6) · commits dce8b12, 82c9d3d
   - H9: la escribió Claude a pedido de Agustina (estaba prevista como "tu turno"). Usa la misma reserva que H4 para contrastar la excepción de R11: a 1 h del turno, en H4 se pierde la seña y en H9 se devuelve. El motivo obligatorio sigue en "Para más adelante". Agustina sumó el criterio de la pendiente vencida, que se agregó también a H4 · commits 4318060, 68cd570
 - [x] 1.3 Features Gherkin en `docs/features/` (sin ejecutar hasta la Etapa 7): `reservar.feature` (R1 y R4, 5 escenarios: cierre, justo al cierre, ocupado, turnos pegados y bloqueo), `cancelar.feature` (R8, esquema con los bordes de 24 h, turno liberado y turno ya empezado) y `precios.feature` (R5, 4 escenarios, **tu turno**: la escribió Agustina, con el borde de las 18:00 como extra). A mitad del paso se pasó a nivel junior (ver "Dudas y notas") · REPASO §14 · commits 07e84ef, 9a0b80b, d6aa453
+- [x] 1.4 Bocetos en `docs/BOCETOS.md`: grilla de turnos (H1), confirmar reserva (H2), mis reservas (H3) y agenda del dueño (H6), mobile-first, con los datos y botones de cada una sobre los datos de ejemplo de `HISTORIAS.md`. Agustina definió los datos y botones de cada pantalla; sumó por su cuenta el horario de fin y el aviso de los 30 minutos en confirmar reserva · REPASO §19 · commits ba0f6e5, 7c14d7b, 668ea97, 2f854c2
 
 ## Preguntas para repasar
 
