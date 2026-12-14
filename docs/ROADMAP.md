@@ -59,12 +59,12 @@ Todo test y toda feature Gherkin sale de esta lista. Si aparece una regla nueva,
 
 1. Escribir 6 a 8 historias de usuario. Ejemplo: "Como jugador quiero ver los turnos libres de un día para elegir uno".
 2. Para cada historia, sus criterios de aceptación.
-3. Pasar las reglas R1, R4, R5 y R8 a features Gherkin en `docs/features/`. No se ejecutan todavía.
-4. Bocetos a mano o en Figma de 4 pantallas: grilla de turnos, confirmar reserva, mis reservas y agenda del dueño.
-5. Diagrama entidad-relación: Complejo, Cancha, Reserva, TurnoOcupado, Bloqueo, Usuario.
+3. Pasar las reglas R1, R4, R5 y R8 a features Gherkin en `docs/features/`, con 3 a 5 escenarios por archivo. No se ejecutan todavía.
+4. Bocetos simples de 4 pantallas (grilla de turnos, confirmar reserva, mis reservas y agenda del dueño): qué datos y qué botones tiene cada una.
+5. Diagrama entidad-relación básico, con claves y relaciones (puede ser en Mermaid): Complejo, Cancha, Reserva, TurnoOcupado, Bloqueo, Usuario.
 6. **GitHub Project + Issues:**
    - cada etapa del roadmap como un *Milestone* (≈ Epic)
-   - cada historia como un *Issue*, con sus criterios de aceptación en la descripción (≈ User Story)
+   - cada historia como un *Issue*, con un link a sus criterios en `docs/HISTORIAS.md` en lugar de copiarlos (≈ User Story)
    - los pasos como *sub-issues* o una lista de tareas dentro del issue (≈ Tasks)
    - sprints de 2 semanas con el campo `Iteration` del Project
    - `#<número>` en un commit enlaza el issue, y `Closes #<número>` en el PR lo cierra al mergear

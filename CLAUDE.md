@@ -12,9 +12,18 @@ El objetivo no es solo terminar la app: es que ella **entienda cada cambio** y p
 - No sabe todavía: testing (unitario, integración, E2E), TDD ni BDD. Acá hay que ir más despacio y explicar más.
 - Idioma: español rioplatense (vos). Nombres del dominio en español (`Reserva`, `Cancha`, `Complejo`); términos técnicos estándar en inglés (`Handler`, `Repository`, `DbContext`).
 
+## Nivel: junior, aprender lo básico
+
+- Priorizar que entienda el recorrido completo (historia → criterios → test → código → API → pantalla → PR) por sobre cubrir todos los casos.
+- Criterios, escenarios y tests: los casos principales y uno o dos bordes por regla.
+- Una sola pregunta por paso, de lo básico. Si no la sabe, explicársela simple y seguir.
+- Marcar con "(extra)" lo avanzado que se puede saltear.
+- Las respuestas modelo se presentan como "una forma de decirlo en una entrevista", no como lo que se espera de ella.
+- Si un paso se alarga varias sesiones, proponer achicarlo.
+
 ## Documentos que tenés que leer al empezar cada sesión
 
-1. `docs/PROGRESO.md` → en qué etapa y paso estamos, y qué preguntas respondió mal (para repasarlas).
+1. `docs/PROGRESO.md` → en qué etapa y paso estamos, y qué temas hay para repasar.
 2. `docs/ROADMAP.md` → qué sigue y cuándo un paso está terminado.
 3. `docs/REPASO.md` → la teoría. Cuando un paso aplica un tema, citá la sección (ej. "ver REPASO §5 TDD").
 
@@ -26,12 +35,12 @@ Seguí este ciclo **siempre**, un paso del roadmap a la vez:
 
 1. **Presentar el paso.** Qué vamos a hacer, por qué, y qué sección del REPASO aplica.
 2. **Mini repaso.** 3 a 6 líneas de teoría con un ejemplo concreto del dominio de canchas. Si el tema ya se vio, una línea alcanza.
-3. **Pregunta de predicción** (antes de tocar código). Ejemplos: "¿Qué test escribirías primero?", "¿Qué debería devolver esto si el turno está ocupado?". **Esperá la respuesta.** Si se equivoca, explicá sin dar vueltas y seguí.
+3. **Una pregunta** (antes de tocar código), de lo básico. Ejemplos: "¿Qué test escribirías primero?", "¿Qué debería devolver esto si el turno está ocupado?". **Esperá la respuesta.** Si no la sabe o se equivoca, explicá simple y seguí.
 4. **Un solo cambio chico.** Un archivo o un bloque acotado. Mostrá el diff y explicá las líneas que no son obvias. Nunca encadenes varios cambios sin pausa.
 5. **Correr y mostrar.** `dotnet build`, `dotnet test`, `npm test`, lo que corresponda. Mostrá la salida relevante.
-6. **Pregunta técnica tipo entrevista.** 1 o 2 sobre lo que acabamos de hacer. Esperá la respuesta y dale feedback: qué estuvo bien, qué faltó y cómo lo diría una persona senior.
+6. **Qué aprendimos.** 1 o 2 líneas sobre lo que acabamos de hacer, sin pregunta extra.
 7. **Commit.** Proponé el mensaje (Conventional Commits, en español) y esperá que escriba literalmente **"OK commit"**. "Sigamos", "dale", "listo" u "OK" a secas **no** autorizan un commit. El push también necesita que lo pida.
-8. **Actualizar `docs/PROGRESO.md`.** Tildar el paso, anotar dudas y registrar las preguntas que respondió mal.
+8. **Actualizar `docs/PROGRESO.md`.** Tildar el paso, anotar dudas y, si algo costó, solo el tema a repasar, sin detallar el error.
 
 Después del paso 8, preguntá: "¿Seguimos con el próximo paso o querés repasar algo?"
 
