@@ -79,3 +79,56 @@ El jugador eligió un turno libre en la grilla y está por reservarlo.
 
 - **Confirmar reserva:** crea la reserva.
 - **Volver:** regresa a la grilla sin reservar.
+
+---
+
+## Mis reservas (H3)
+
+El jugador ve sus reservas: las próximas arriba y el historial abajo. Ejemplo con las reservas A a E de los criterios de H3, consultando el lunes 2 a las 10:00.
+
+```
+┌──────────────────────────────┐
+│ Mis reservas                 │
+├──────────────────────────────┤
+│ PRÓXIMAS                     │
+│ ┌──────────────────────────┐ │
+│ │ Mié 4 · 15:00 a 16:30    │ │
+│ │ Cancha 3 · pádel         │ │
+│ │ $24.000 · seña $7.200    │ │
+│ │ Pendiente de seña        │ │
+│ │ ⓘ Confirmá la seña antes │ │
+│ │   de las 10:20.          │ │
+│ │ [ Cancelar ]             │ │
+│ └──────────────────────────┘ │
+│ ┌──────────────────────────┐ │
+│ │ Sáb 7 · 20:00 a 21:00    │ │
+│ │ Cancha 1 · fútbol 5      │ │
+│ │ $30.000 · seña $9.000    │ │
+│ │ Confirmada               │ │
+│ │ ⓘ Si cancelás ahora,     │ │
+│ │   recuperás la seña.     │ │
+│ │ [ Cancelar ]             │ │
+│ └──────────────────────────┘ │
+│                              │
+│ HISTORIAL                    │
+│ Sáb 7 · 18:00   Cancelada,   │
+│   Cancha 1      seña devuelta│
+│ Sáb 31/10 · 10:00            │
+│   Cancha 3      No asistió   │
+│ Jue 29/10 · 19:00            │
+│   Cancha 1      Confirmada   │
+└──────────────────────────────┘
+```
+
+**Datos**
+
+- Cada reserva muestra día, horario, cancha, precio, seña y estado escrito. El precio y la seña son los que se pactaron al reservar.
+- *Próximas* va de la más cercana a la más lejana; *Historial*, de la más reciente a la más vieja.
+- Una *pendiente de seña* avisa hasta qué hora hay que confirmar la seña (R7).
+- Una *confirmada* avisa si al cancelar ahora se recupera la seña o se pierde (R8).
+- Sin reservas: "Todavía no reservaste" y un botón para ver los turnos libres.
+
+**Botones**
+
+- **Cancelar:** solo en *Próximas*. Antes de cancelar, se pide confirmación con el mismo aviso sobre la seña (H4).
+- **Ver turnos libres:** solo cuando no hay reservas; lleva a la grilla.
