@@ -3,7 +3,7 @@
 Claude Code actualiza este archivo al final de cada paso. Vos también podés editarlo.
 
 **Etapa actual:** 1 · Descubrimiento
-**Próximo paso:** 1.3 Features Gherkin de R1, R4, R5 y R8 en `docs/features/`
+**Próximo paso:** 1.4 Bocetos simples de 4 pantallas (qué datos y qué botones tiene cada una)
 
 **GitHub Project:** https://github.com/users/raldagus/projects/1
 
@@ -47,6 +47,7 @@ Claude Code actualiza este archivo al final de cada paso. Vos también podés ed
   - Reglas nuevas **R14** (configuración válida del complejo: un dueño, al menos una cancha, grilla, pico dentro del horario, 60 o 90 min, precios > $0 con pico ≥ valle, seña entre 1 y 100 %) y **R15** (solo el admin da de alta). Agustina las separó porque los permisos van aparte, como R10 y R11 · commit a4a10b3
   - H8: el admin carga el complejo completo con sus canchas y asigna como dueño a un usuario ya registrado. 7 criterios positivos y 12 negativos sobre *Los Álamos* (un dato distinto por criterio). Agustina detectó que R14 no permite cerrar después de medianoche → "Para más adelante" (afecta R1, R5 y H6) · commits dce8b12, 82c9d3d
   - H9: la escribió Claude a pedido de Agustina (estaba prevista como "tu turno"). Usa la misma reserva que H4 para contrastar la excepción de R11: a 1 h del turno, en H4 se pierde la seña y en H9 se devuelve. El motivo obligatorio sigue en "Para más adelante". Agustina sumó el criterio de la pendiente vencida, que se agregó también a H4 · commits 4318060, 68cd570
+- [x] 1.3 Features Gherkin en `docs/features/` (sin ejecutar hasta la Etapa 7): `reservar.feature` (R1 y R4, 5 escenarios: cierre, justo al cierre, ocupado, turnos pegados y bloqueo), `cancelar.feature` (R8, esquema con los bordes de 24 h, turno liberado y turno ya empezado) y `precios.feature` (R5, 4 escenarios, **tu turno**: la escribió Agustina, con el borde de las 18:00 como extra). A mitad del paso se pasó a nivel junior (ver "Dudas y notas") · REPASO §14 · commits 07e84ef, 9a0b80b, d6aa453
 
 ## Preguntas para repasar
 
@@ -57,6 +58,7 @@ Preguntas de entrevista que costaron. `/siguiente` y `/entrevista` las vuelven a
   - **Repaso 2026-11-26 (mejoró mucho):** orden correcto (rotar primero) y prevención completa. Faltó el porqué de rotar primero (forks, clones y bots ya pudieron copiar el secreto) y revisar los logs de acceso de la base. Sintaxis: `git rm --cached .env`.
 - (§1) ¿Qué pasa con `git push origin main` si `main` está protegida? → respondió que "cambia la rama troncal". En realidad GitHub **rechaza** el push (la regla exige PR); pushear una feature branch sí se acepta y `main` solo cambia al mergear el PR.
 - (§22) ¿Por qué desde SSMS no funciona `Server=sql,1433`? → dijo que "igual usaría localhost". En realidad **no resuelve**: `sql` y `fulbito-sql-1` son nombres del DNS interno de la red de Compose, solo visibles para otros contenedores. Desde el host se entra por el puerto publicado (`localhost,1433`); contenedor a contenedor, por `sql,1433`.
+  - **Repaso 2026-12-11: aprobado.**
 - (§4) ¿A qué referencian los proyectos de tests? → mezcló referencias con "los tests tienen que ser independientes". La independencia es de **estado en ejecución** (un test no depende de otro); las referencias son de **compilación**: cada proyecto de tests referencia la capa que prueba (Domain.Tests→Domain, Application.Tests→Application, Api.IntegrationTests→Api, Specs→Application). Ningún proyecto de `src` referencia a `tests`.
 - (§4) Domain referenciando a Infrastructure → acertó el ciclo, pero le faltó el porqué arquitectónico: se pierde el aislamiento del dominio (tests unitarios sin base) y se acoplan las reglas a EF Core. La consulta va en el handler vía interfaz de Application; el dominio recibe los datos (DIP).
 - (§6) Primer test y `dotnet test` dice "No hay ninguna prueba disponible": nombró bien método no público, falta de runner y build viejo. Faltó la causa más común (**falta `[Fact]`/`[Theory]`**) y la herramienta de diagnóstico **`dotnet test --list-tests`** (separa descubrimiento de ejecución).
